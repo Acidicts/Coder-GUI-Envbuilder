@@ -12,6 +12,10 @@ terraform {
 provider "coder" {}
 provider "docker" {}
 
+locals {
+  bytes_per_gb = 1073741824
+}
+
 data "coder_workspace" "me" {}
 data "coder_workspace_owner" "me" {}
 
@@ -142,7 +146,7 @@ resource "docker_container" "workspace" {
   ]
 
   cpus   = data.coder_parameter.cpu.value
-  memory = data.coder_parameter.memory_gb.value * 1024 * 1024 * 1024
+  memory = data.coder_parameter.memory_gb.value * local.bytes_per_gb
 
   volumes {
     container_path = "/home/coder"
