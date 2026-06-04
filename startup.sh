@@ -29,13 +29,3 @@ if ! pgrep -f "code-server.*13337" >/dev/null 2>&1; then
     --disable-telemetry \
     /home/coder > /tmp/code-server.log 2>&1 &
 fi
-
-# Quick tkinter sanity check on startup; keeps running even if this check fails.
-python3 - <<'PY' || true
-import tkinter as tk
-root = tk.Tk()
-root.title("tkinter ready")
-root.after(500, root.destroy)
-root.mainloop()
-print("tkinter smoke test passed")
-PY
