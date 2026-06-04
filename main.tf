@@ -13,6 +13,7 @@ provider "coder" {}
 provider "docker" {}
 
 locals {
+  # Binary units conversion (GiB -> bytes) used by Docker memory limits.
   bytes_per_gb = 1073741824
 }
 
